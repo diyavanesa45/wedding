@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>॥ મંગલ પરિણય ॥ ચિ. રિધમ સંગ ચિ. તન્વી</title>
+  <meta property="og:title" content="॥ મંગલ પરિણય ॥ ચિ. રિધમ સંગ ચિ. તન્વી" />
+  <meta property="og:description" content="॥ જય શ્રી સ્વામિનારાયણ ॥ તા. ૧૭-૦૧-૨૦૨૭, રવિવાર • પ્રાર્થના એક્ષોટિકા, વસ્ત્રાલ, અમદાવાદ" />
+
+  <script>
+    // =========================================================
+    // PUT YOUR PHOTOS & SONGS HERE (Right at the top!)
+    // =========================================================
+    const MY_MEDIA = {
+      couplePhoto: "couple.jpg",  // Main couple photo
+      groomPhoto:  "groom.jpg",   // Groom (ચિ. રિધમ) photo
+      bridePhoto:  "bride.jpg",   // Bride (ચિ. તન્વી) photo
+      memories: [
+        "mem1.jpg",               // Memory photo 1
+        "mem2.jpg",               // Memory photo 2
+        "mem3.jpg"                // Memory photo 3
+      ],
+      songs: [
+        { title: "♪ લગ્ન ગીત ૧", src: "E:\Aaj Sajeya Goldie Sohel 320 Kbps.mp3" }
+        
+      ]
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700&family=Rasa:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #fbf5ea; --sand: #f3e6d2; --maroon: #581523; --maroon-deep: #360811;
+      --gold: #c69038; --gold-light: #f6d786; --text: #351d20; --muted: #6e5557;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Anek Gujarati", sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 50%, var(--cream) 100%);
+      color: var(--text); overflow-x: hidden; line-height: 1.7;
+    }
+    body.locked { overflow: hidden; height: 100vh; }
+    .gdisplay { font-family: "Shrikhand", cursive; font-weight: 400; }
+    .gserif { font-family: "Rasa", serif; }
+
+    .gold-shimmer {
+      background: linear-gradient(110deg, #dfab49 15%, #fff3c4 45%, #c98e2e 75%, #ffe9a3 95%);
+      background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 220% center; } }
+
+    #petals-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 950; }
+
+    /* FLOATING MUSIC DOCK */
+    .music-dock {
+      position: fixed; bottom: 18px; right: 16px; z-index: 960;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(54, 8, 17, 0.94); border: 1.5px solid var(--gold-light);
+      border-radius: 50px; padding: 5px 8px 5px 12px; box-shadow: 0 8px 25px rgba(54,8,17,0.45);
+    }
+    .song-label { font-size: 0.72rem; color: var(--gold-light); font-weight: 600; max-width: 105px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-fab {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 30%, #8b1c2e, var(--maroon-deep));
+      color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .next-song-btn { background: none; border: none; color: var(--gold-light); font-size: 0.95rem; cursor: pointer; padding: 0 4px; }
+    .eq-bar { width: 3px; height: 8px; background: var(--gold-light); border-radius: 3px; }
+    .music-fab.playing .eq-bar:nth-child(1) { animation: eq 0.8s ease-in-out infinite 0s; }
+    .music-fab.playing .eq-bar:nth-child(2) { animation: eq 0.8s ease-in-out infinite 0.2s; }
+    .music-fab.playing .eq-bar:nth-child(3) { animation: eq 0.8s ease-in-out infinite 0.4s; }
+    @keyframes eq { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+
+    /* 1. UNIQUE 3D POCKET KANKOTRI ENVELOPE SCREEN */
+    #envelope-screen {
+      position: fixed; inset: 0; z-index: 900;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem; text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(214, 152, 54, 0.2), transparent 60%),
+        linear-gradient(165deg, #4f0e1b 0%, #2a050c 100%);
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+    }
+    #envelope-screen.hidden { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+
+    .env-header { margin-bottom: 2.4rem; color: var(--gold-light); }
+    .env-stage {
+      position: relative; width: 92%; max-width: 330px; height: 225px;
+      perspective: 1200px; cursor: pointer;
+    }
+    .env-back {
+      position: absolute; inset: 0; background: #460a16; border: 1.5px solid var(--gold);
+      border-radius: 10px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+    /* Kankotri Card Inside Envelope */
+    .env-letter {
+      position: absolute; left: 14px; right: 14px; top: 16px; height: 190px;
+      background: var(--cream); border: 2px solid var(--gold); border-radius: 8px;
+      padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 2; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    }
+    .env-stage.open .env-letter { transform: translateY(-105px) scale(1.03); z-index: 4; }
+
+    /* Velvet Front Pocket */
+    .env-pocket {
+      position: absolute; inset: 0; z-index: 3; border-radius: 10px; overflow: hidden; pointer-events: none;
+    }
+    .env-pocket::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(160deg, #6e1526, #4b0b18);
+      clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+      border-top: 1px solid var(--gold-light);
+    }
+    .env-pocket-gold {
+      position: absolute; inset: 0;
+      border: 1.5px solid rgba(246, 215, 134, 0.55); border-radius: 10px;
+    }
+
+    /* 3D Top Flap */
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 142px; z-index: 5;
+      transform-origin: top center; transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .env-flap-face {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #79192b 0%, #520d1b 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      border-top: 2px solid var(--gold-light);
+    }
+    .env-stage.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+
+    /* Gold Wax Seal on Flap */
+    .wax-seal {
+      position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+      width: 72px; height: 72px; border-radius: 50%; z-index: 6;
+      background: radial-gradient(circle at 30% 30%, #fae29b, #b67d20);
+      border: 2px solid #fff3c4; color: var(--maroon-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      animation: sealPulse 2s infinite; transition: opacity 0.35s ease;
+    }
+    .env-stage.open .wax-seal { opacity: 0; }
+    @keyframes sealPulse {
+      0% { box-shadow: 0 0 0 0 rgba(246, 215, 134, 0.7), 0 6px 20px rgba(0,0,0,0.5); }
+      70% { box-shadow: 0 0 0 20px rgba(246, 215, 134, 0), 0 6px 20px rgba(0,0,0,0.5); }
+      100% { box-shadow: 0 0 0 0 rgba(246, 215, 134, 0), 0 6px 20px rgba(0,0,0,0.5); }
+    }
+
+    /* 2. MAIN HERO & FLOWER SHOWER INTERACTION */
+    .hero-royal {
+      padding: 2.5rem 1.2rem 3rem; text-align: center;
+      background: radial-gradient(circle at 50% 10%, #ffffff 0%, var(--cream) 70%, var(--sand) 100%);
+      border-bottom: 2px solid rgba(198, 144, 56, 0.4);
+    }
+    .toran-top { max-width: 580px; margin: -2.5rem auto 1.2rem; animation: sway 4.5s ease-in-out infinite alternate; transform-origin: top center; }
+    @keyframes sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
+
+    .couple-frame {
+      max-width: 310px; aspect-ratio: 3/3.6; margin: 1.2rem auto; border-radius: 170px 170px 14px 14px;
+      border: 3px solid var(--gold); overflow: hidden; position: relative;
+      background: linear-gradient(145deg, var(--maroon), var(--maroon-deep));
+      box-shadow: 0 20px 45px rgba(88, 21, 35, 0.16);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .couple-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .bless-btn {
+      margin-top: 0.8rem; padding: 0.85rem 1.7rem; border-radius: 50px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      color: var(--gold-light); border: 1.5px solid var(--gold);
+      font-family: "Anek Gujarati", sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 10px 25px rgba(88, 21, 35, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .bless-btn:active { transform: scale(0.95); }
+    .bless-toast {
+      min-height: 28px; margin-top: 0.65rem; font-size: 0.9rem; font-weight: 600; color: var(--maroon);
+      transition: opacity 0.3s ease;
+    }
+
+    /* 3. COUNTDOWN & SCRATCH CARD */
+    .band-maroon {
+      background: linear-gradient(155deg, var(--maroon), var(--maroon-deep));
+      color: #fff; padding: 2.8rem 1.2rem; text-align: center;
+    }
+    .cd-boxes { max-width: 520px; margin: 1.2rem auto 1.8rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .cd-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(246,215,134,0.35); border-radius: 10px; padding: 0.75rem 0.2rem; }
+    .cd-num { display: block; font-size: 1.85rem; color: var(--gold-light); line-height: 1.1; }
+    .cd-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.82); }
+
+    .scratch-wrap {
+      max-width: 480px; margin: 0 auto 0.7rem; position: relative; height: 155px; border-radius: 12px;
+      overflow: hidden; border: 2px solid var(--gold-light); background: var(--cream); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; z-index: 3; transition: opacity 0.6s ease; }
+
+    .btn-gold {
+      display: inline-block; margin-top: 0.8rem; background: var(--gold-light); color: var(--maroon-deep);
+      text-decoration: none; padding: 0.72rem 1.45rem; border-radius: 6px; font-size: 0.86rem; font-weight: 700;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* 4. 3D FLIP CARDS FOR GROOM & BRIDE + PARENTS */
+    .section-wrap { padding: 3.2rem 1.1rem; max-width: 780px; margin: 0 auto; text-align: center; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; }
+    .sec-title { font-size: clamp(1.9rem, 6.5vw, 2.6rem); color: var(--maroon); margin: 0.2rem 0 1rem; }
+
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.6rem; margin-top: 1.4rem; }
+    .flip-card { perspective: 1000px; height: 390px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 14px; border: 1.5px solid var(--gold);
+      padding: 1.6rem 1.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 14px 35px rgba(88, 21, 35, 0.08);
+    }
+    .flip-front { background: #fffdf9; }
+    .flip-back { background: linear-gradient(155deg, var(--maroon), var(--maroon-deep)); color: var(--cream); transform: rotateY(180deg); }
+
+    .portrait-arch {
+      width: 145px; height: 170px; margin-bottom: 0.8rem; border-radius: 90px 90px 8px 8px;
+      overflow: hidden; border: 2.5px solid var(--gold); background: linear-gradient(145deg, var(--maroon), var(--maroon-deep));
+      display: flex; align-items: center; justify-content: center; color: var(--gold-light);
+    }
+    .portrait-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flip-hint { font-size: 0.76rem; color: var(--gold); font-weight: 700; margin-top: 0.6rem; background: var(--sand); padding: 0.25rem 0.85rem; border-radius: 20px; }
+
+    /* 5. DAY-FILTERED HORIZONTAL FUNCTIONS */
+    .filter-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 1rem; padding: 0 1rem; }
+    .f-pill {
+      border: 1px solid var(--gold); background: #fff; color: var(--maroon);
+      padding: 0.38rem 0.9rem; border-radius: 30px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .f-pill.active { background: var(--maroon); color: var(--gold-light); }
+
+    .h-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0.6rem 1.2rem 1.4rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .h-track::-webkit-scrollbar { display: none; }
+    .fn-card {
+      flex: 0 0 84%; max-width: 325px; scroll-snap-align: center; background: #fffdf9;
+      border: 1.5px solid rgba(198,144,56,0.55); border-radius: 170px 170px 14px 14px; overflow: hidden; padding-bottom: 1.5rem;
+      box-shadow: 0 12px 28px rgba(88,21,35,0.08);
+    }
+    .fn-banner { height: 135px; background: radial-gradient(circle at 50% 45%, #fff0c4, #e3b25d); display: flex; align-items: center; justify-content: center; font-size: 3rem; border-bottom: 2px solid var(--gold); }
+    .fn-body { padding: 1.1rem 1rem 0; }
+    .dress-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; background: var(--sand); padding: 0.25rem 0.85rem; border-radius: 20px; border: 1px solid rgba(198,144,56,0.4); margin: 0.5rem 0 0.8rem; }
+    .dress-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .mem-card {
+      flex: 0 0 78%; max-width: 285px; aspect-ratio: 3/4; scroll-snap-align: center; border-radius: 160px 160px 14px 14px;
+      overflow: hidden; border: 2px solid var(--gold); background: linear-gradient(145deg, var(--maroon), var(--maroon-deep));
+      display: flex; align-items: center; justify-content: center; color: var(--gold-light);
+    }
+    .mem-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-nav { display: flex; align-items: center; justify-content: center; gap: 0.9rem; }
+    .c-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); background: #fff; color: var(--maroon); cursor: pointer; font-weight: 700; }
+    .c-dots { display: flex; gap: 0.4rem; }
+    .c-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(198,144,56,0.35); transition: all 0.25s; }
+    .c-dot.active { width: 18px; border-radius: 8px; background: var(--maroon); }
+
+    .glass-card { background: #fffdf9; border: 1px solid rgba(198,144,56,0.48); border-radius: 12px; padding: 1.6rem 1.2rem; margin-bottom: 1.1rem; }
+    .phone-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-top: 1rem; }
+    .phone-btn { background: var(--maroon); color: #fff; text-decoration: none; padding: 0.55rem 1.1rem; border-radius: 6px; font-size: 0.86rem; font-weight: 600; border: 1px solid var(--gold); }
+  </style>
+</head>
+
+<body class="locked">
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <div class="music-dock">
+    <span class="song-label" id="song-title">♪ વાંસળી ધૂન</span>
+    <button class="next-song-btn" id="next-song-btn" title="ગીત બદલો">⏭</button>
+    <button class="music-fab" id="music-btn" aria-label="સંગીત ચાલુ અથવા બંધ કરો">
+      <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+    </button>
+  </div>
+
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- 1. UNIQUE 3D VELVET POCKET KANKOTRI ENVELOPE -->
+  <div id="envelope-screen">
+    <div class="env-header">
+      <p style="font-size:0.95rem; font-weight:700;">॥ જય શ્રી સ્વામિનારાયણ ॥</p>
+      <p style="font-size:0.82rem; color:rgba(255,255,255,0.8);">શુભ વિવાહ નિમંત્રણ પત્રિકા</p>
+    </div>
+
+    <div class="env-stage" id="env-stage">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <p style="font-size:0.75rem; color:var(--gold); font-weight:700;">॥ મંગલ પરિણય ॥</p>
+        <h2 class="gdisplay" style="font-size:1.75rem; color:var(--maroon); line-height:1.3;">ચિ. રિધમ સંગ ચિ. તન્વી</h2>
+        <p style="font-size:0.8rem; color:var(--muted); font-weight:600;">તા. ૧૭-૦૧-૨૦૨૭ • અમદાવાદ</p>
+      </div>
+      <div class="env-pocket"><div class="env-pocket-gold"></div></div>
+      <div class="env-flap">
+        <div class="env-flap-face"></div>
+        <div class="wax-seal">
+          <span class="gdisplay" style="font-size:1.05rem; line-height:1;">રિ • ત</span>
+          <span style="font-size:0.58rem; letter-spacing:0.06em;">ખોલો ♪</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="color:var(--gold-light); font-size:0.86rem; margin-top:2.4rem; font-weight:600;">
+      ✦ પરબીડિયું ખોલવા સીલ પર ટચ કરો ✦
+    </p>
+  </div>
+
+  <!-- 2. ROYAL HERO + INTERACTIVE FLOWER BLESSING SHOWER -->
+  <header class="hero-royal" id="top">
+    <div class="toran-top">
+      <svg viewBox="0 0 600 60" width="100%" height="52" preserveAspectRatio="none">
+        <path d="M0,4 Q150,42 300,8 Q450,42 600,4" fill="none" stroke="#c69038" stroke-width="2" />
+        <path d="M0,10 Q150,48 300,14 Q450,48 600,10" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="10 6" />
+        <circle cx="150" cy="30" r="9" fill="#ea580c" /><circle cx="300" cy="14" r="11" fill="#dc2626" /><circle cx="450" cy="30" r="9" fill="#ea580c" />
+      </svg>
+    </div>
+
+    <p style="color:var(--gold); font-weight:700; font-size:0.95rem;">॥ જય શ્રી સ્વામિનારાયણ ॥</p>
+    <h1 class="gdisplay" style="font-size:clamp(2.4rem,9vw,3.5rem); color:var(--maroon); line-height:1.3; margin:0.3rem 0;">
+      ચિ. રિધમ <span style="color:var(--gold); font-family:'Rasa',serif; font-size:1.4rem;">સંગ</span> ચિ. તન્વી
+    </h1>
+    <p class="gserif" style="color:var(--muted); font-size:1.08rem; font-weight:600;">સંવત ૨૦૮૩ પોષ સુદ-નોમ ને રવિવાર • તા. ૧૭-૦૧-૨૦૨૭</p>
+
+    <div class="couple-frame">
+      <img id="couple-img" alt="ચિ. રિધમ અને ચિ. તન્વી" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div style="display:none; flex-direction:column; align-items:center; color:var(--gold-light); padding:1rem;">
+        <span class="gdisplay" style="font-size:2.2rem;">રિધમ &amp; તન્વી</span>
+        <small style="margin-top:0.3rem;">શુભ વિવાહ • ૧૭-૦૧-૨૦૨૭</small>
+      </div>
+    </div>
+
+    <!-- UNIQUE INTERACTIVE FLOWER SHOWER -->
+    <button class="bless-btn" id="bless-btn">🌸 નવયુગલ પર પુષ્પવર્ષા કરો (<span id="bless-count">૧૦૮</span>)</button>
+    <p class="bless-toast" id="bless-toast">ટચ કરીને રિધમ અને તન્વીને આશીર્વાદ આપો ✨</p>
+  </header>
+
+  <!-- 3. MAROON COUNTDOWN + GOLD SCRATCH CARD -->
+  <section class="band-maroon">
+    <p class="eyebrow" style="color:var(--gold-light);">શુભ ઘડીની પ્રતીક્ષા</p>
+    <h2 class="gdisplay gold-shimmer" style="font-size:2rem; margin:0.2rem 0 0.8rem;">શુભ દિન</h2>
+
+    <div class="cd-boxes reveal">
+      <div class="cd-card"><span class="cd-num gdisplay" id="d">00</span><span class="cd-lbl">દિવસ</span></div>
+      <div class="cd-card"><span class="cd-num gdisplay" id="h">00</span><span class="cd-lbl">કલાક</span></div>
+      <div class="cd-card"><span class="cd-num gdisplay" id="m">00</span><span class="cd-lbl">મિનિટ</span></div>
+      <div class="cd-card"><span class="cd-num gdisplay" id="s">00</span><span class="cd-lbl">સેકન્ડ</span></div>
+    </div>
+
+    <div class="scratch-wrap reveal">
+      <div>
+        <p class="eyebrow">રવિવાર • સંવત ૨૦૮૩ પોષ સુદ-નોમ</p>
+        <h3 class="gdisplay" style="font-size:1.95rem; color:var(--maroon); margin:0.2rem 0;">૧૭ જાન્યુઆરી ૨૦૨૭</h3>
+        <p style="font-size:0.88rem; color:var(--muted); font-weight:600;">જાન પ્રસ્થાન • સવારે ૭:૩૦ કલાકે</p>
+      </div>
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <p style="font-size:0.75rem; color:var(--gold-light); font-weight:600;">✦ તારીખ જોવા ગોલ્ડ ફોઇલ સ્ક્રેચ કરો ✦</p>
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%AA%9A%E0%AA%BF.+%E0%AA%B0%E0%AA%BF%E0%AA%A7%E0%AA%AE+%E0%AA%B8%E0%AA%82%E0%AA%97+%E0%AA%9A%E0%AA%BF.+%E0%AA%A4%E0%AA%A8%E0%AB%8D%E0%AA%B5%E0%AB%80+-+%E0%AA%B6%E0%AB%81%E0%AA%AD+%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8&dates=20270117T020000Z/20270117T090000Z&location=Prarthana+Exotica,+Vastral,+Ahmedabad" target="_blank" class="btn-gold">📅 કેલેન્ડરમાં ઉમેરો</a>
+  </section>
+
+  <!-- 4. UNIQUE 3D FLIP CARDS: GROOM & BRIDE + PARENTS -->
+  <section class="section-wrap" id="couple">
+    <p class="eyebrow reveal">✦ પરિવાર પરિચય ✦</p>
+    <h2 class="sec-title gdisplay reveal">વર - વધુ પરિચય</h2>
+    <p style="font-size:0.84rem; color:var(--muted);" class="reveal">કાર્ડ પર ટચ કરીને પરિવારની વધુ વિગત જુઓ ↻</p>
+
+    <div class="flip-grid">
+      <!-- GROOM FLIP CARD -->
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="portrait-arch">
+              <img id="groom-img" alt="ચિ. રિધમ" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display:none; flex-direction:column; align-items:center;"><span class="gdisplay" style="font-size:1.8rem;">રિધમ</span><small>વરરાજા</small></div>
+            </div>
+            <p class="eyebrow">વર પરિચય</p>
+            <h3 class="gdisplay" style="font-size:1.95rem; color:var(--maroon);">ચિ. રિધમ</h3>
+            <p style="font-size:0.88rem; font-weight:600;">સુપુત્ર: અ.સૌ. સંગીતાબેન તથા શ્રી ભરતભાઈ પટેલ</p>
+            <span class="flip-hint">પરિવાર વિગત માટે ટચ કરો ↻</span>
+          </div>
+          <div class="flip-face flip-back">
+            <p class="eyebrow" style="color:var(--gold-light);">ગામ અને પરિવાર</p>
+            <h3 class="gdisplay gold-shimmer" style="font-size:1.7rem; margin:0.3rem 0;">ચિ. રિધમ</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.8rem;">ગામ : કમળાપુરા શાખે-વિરમગામા (હાલ-અમદાવાદ)<br />નિવાસી અ.સૌ. સંગીતાબેન તથા<br />શ્રી ભરતભાઈ જગજીવનભાઈ પટેલ ના સુપુત્ર</p>
+            <p style="font-size:0.8rem; color:var(--gold-light); border-top:1px dashed rgba(246,215,134,0.4); padding-top:0.6rem;">
+              વડીલ આશિષ: મુ.નિ. શ્રી ત્રિભોવનભાઈ, લક્ષ્મણભાઈ,<br />શંકરભાઈ તથા ચતુરભાઈ છગનભાઈ પટેલ
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIDE FLIP CARD -->
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="portrait-arch">
+              <img id="bride-img" alt="ચિ. તન્વી" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display:none; flex-direction:column; align-items:center;"><span class="gdisplay" style="font-size:1.8rem;">તન્વી</span><small>કન્યા</small></div>
+            </div>
+            <p class="eyebrow">વધુ પરિચય</p>
+            <h3 class="gdisplay" style="font-size:1.95rem; color:var(--maroon);">ચિ. તન્વી</h3>
+            <p style="font-size:0.88rem; font-weight:600;">સુપુત્રી: શ્રી પ્રવિણભાઈ કાનજીભાઈ પટેલ</p>
+            <span class="flip-hint">પરિવાર વિગત માટે ટચ કરો ↻</span>
+          </div>
+          <div class="flip-face flip-back">
+            <p class="eyebrow" style="color:var(--gold-light);">ગામ અને પરિવાર</p>
+            <h3 class="gdisplay gold-shimmer" style="font-size:1.7rem; margin:0.3rem 0;">ચિ. તન્વી</h3>
+            <p style="font-size:0.92rem; margin-bottom:0.8rem;">ગામ : ઝાલસર નિવાસી શાખે વાઘરોડીયા<br />શ્રી પ્રવિણભાઈ કાનજીભાઈ પટેલ ની સુપુત્રી</p>
+            <p style="font-size:0.84rem; color:var(--gold-light); border-top:1px dashed rgba(246,215,134,0.4); padding-top:0.6rem;">
+              ॥ મંગલ પરિણય ॥<br />તા. ૧૭-૦૧-૨૦૨૭, રવિવાર
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DAY-FILTERED HORIZONTAL FUNCTIONS -->
+  <section style="padding:2.5rem 0; text-align:center;" id="events">
+    <div style="padding:0 1.2rem;" class="reveal">
+      <p class="eyebrow">॥ અવસર આનંદના ॥</p>
+      <h2 class="sec-title gdisplay">શુભ પ્રસંગો</h2>
+      <div class="filter-pills">
+        <button class="f-pill active" onclick="renderEvents('all', this)">બધા પ્રસંગો</button>
+        <button class="f-pill" onclick="renderEvents('16', this)">૧૬ જાન્યુ. (શનિવાર)</button>
+        <button class="f-pill" onclick="renderEvents('17', this)">૧૭ જાન્યુ. (રવિવાર)</button>
+      </div>
+    </div>
+    <div class="h-track reveal" id="fn-track"></div>
+    <div class="c-nav"><button class="c-arrow" id="fn-prev">‹</button><div class="c-dots" id="fn-dots"></div><button class="c-arrow" id="fn-next">›</button></div>
+  </section>
+
+  <!-- 6. MEMORIES -->
+  <section style="padding:2.2rem 0; text-align:center;">
+    <div class="reveal"><p class="eyebrow">અણમોલ પળો</p><h2 class="sec-title gdisplay">અમારી યાદો</h2></div>
+    <div class="h-track reveal" id="mem-track"></div>
+    <div class="c-nav"><button class="c-arrow" id="mem-prev">‹</button><div class="c-dots" id="mem-dots"></div><button class="c-arrow" id="mem-next">›</button></div>
+  </section>
+
+  <!-- 7. FAMILY BLESSINGS, KALARAV & NIMANTRAK -->
+  <section class="section-wrap" id="venue">
+    <div class="glass-card reveal">
+      <h3 class="gserif" style="color:var(--maroon); font-size:1.3rem; margin-bottom:0.4rem;">॥ સ્નેહાધીન અને દર્શનાભિલાષી ॥</h3>
+      <p style="font-size:0.92rem;">મુ.નિ. શ્રી જગજીવનભાઈ ત્રિભોવનભાઈ પટેલ • શ્રી વિપુલભાઈ જગજીવનભાઈ પટેલ<br />ગં.સ્વ. શાંતાબેન જગજીવનભાઈ પટેલ • ગં.સ્વ. અલ્કાબેન પુષ્પેન્દ્રભાઈ છત્રોલા<br />અ.સૌ. રિટાબેન વિપુલભાઈ પટેલ • કું. દિશાબેન વિપુલભાઈ પટેલ<br /><strong>તથા સમસ્ત વિરમગામા પરિવાર ના જય શ્રી સ્વામિનારાયણ</strong></p>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="gserif" style="color:var(--maroon); font-size:1.3rem; margin-bottom:0.4rem;">॥ રુડુ મામેરુ શોભાવશે ॥</h3>
+      <p style="font-size:0.92rem;">શ્રી અમરતભાઈ પોપટભાઈ પટેલ • અ.સૌ. રમીલાબેન અમરતભાઈ પટેલ<br />શ્રી અશ્વિન મામા તથા ચેતના મામી • શ્રી બીપીન મામા તથા ઈલા મામી<br />યશ, જેનિલ તથા <strong>સમસ્ત ડુંગરાણી પરિવાર ના જય શ્રી સ્વામિનારાયણ</strong></p>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="gdisplay" style="color:var(--maroon); font-size:1.4rem; margin-bottom:0.4rem;">॥ કલરવ ॥</h3>
+      <p class="gserif" style="color:var(--maroon); font-size:1.05rem; line-height:1.9;">સરિતા સાગરને મળે તે સંગમ કહેવાય, વરસાદ ભીંજવે તેને હેલી કહેવાય,<br />બે આત્માના મિલન ને લગ્ન કહેવાય, અને લગ્નમાં હોંશ થી આવે તેને મહેમાન કહેવાય,<br />તો અમારા ભાઈ અને મામા ના લગ્નમાં જરૂર-જરૂર થી આવજો....</p>
+      <p style="color:var(--gold); font-weight:700; font-size:0.9rem; margin-top:0.4rem;">દિશા, ધાર્મી, શ્રેયાંશ, કશિશ, અક્ષ, હર્ષિદ, માધવ, મૈત્ર, ગ્રીવા, કશ્વી.</p>
+    </div>
+
+    <div class="glass-card reveal" style="background:var(--sand); margin-bottom:4rem;">
+      <p class="eyebrow">॥ નિમંત્રક અને શુભ સ્થળ ॥</p>
+      <p class="gserif" style="font-size:1.3rem; color:var(--maroon); font-weight:700; margin-top:0.3rem;">શ્રી ભરતભાઈ જગજીવનભાઈ પટેલ</p>
+      <p style="font-size:1rem; font-weight:600;">અ.સૌ. સંગીતાબેન ભરતભાઈ પટેલ</p>
+      <p style="font-size:0.92rem; color:var(--muted); margin:0.5rem 0 0.8rem;">બી-૭૦૪, પ્રાર્થના એક્ષોટિકા, દેવસ્ય સ્કૂલ રોડ, વસ્ત્રાલ, અમદાવાદ - ૩૮૨૪૧૮</p>
+      <a href="https://maps.google.com/?q=Prarthana+Exotica+Devasya+School+Road+Vastral+Ahmedabad" target="_blank" class="btn-gold" style="background:var(--maroon); color:#fff;">📍 Google Maps પર રસ્તો જુઓ</a>
+      <div class="phone-row">
+        <a href="tel:+919825064380" class="phone-btn">📞 ૯૮૨૫૦૬૪૩૮૦</a>
+        <a href="tel:+916354800253" class="phone-btn">📞 ૬૩૫૪૮૦૦૨૫૩</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // APPLY PHOTOS FROM TOP MY_MEDIA
+    document.getElementById("couple-img").src = MY_MEDIA.couplePhoto;
+    document.getElementById("groom-img").src = MY_MEDIA.groomPhoto;
+    document.getElementById("bride-img").src = MY_MEDIA.bridePhoto;
+    document.getElementById("mem-track").innerHTML = MY_MEDIA.memories.map((src, i) => `
+      <div class="mem-card">
+        <img src="${src}" alt="યાદ ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="gdisplay" style="display:none; font-size:1.6rem;">રિધમ &amp; તન્વી • ${i + 1}</span>
+      </div>`).join("");
+
+    // FUNCTIONS + DAY FILTER
+    const EVENTS = [
+      ["16", "🪔", "ગણેશ સ્થાપના", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "સવારે ૮:૦૦ કલાકે", "ટ્રેડિશનલ / કુર્તા", "#dc2626"],
+      ["16", "🛕", "મંડપ મુહુર્ત", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "સવારે ૮:૩૦ કલાકે", "ટ્રેડિશનલ", "#f59e0b"],
+      ["16", "🍽️", "સ્વરુચિ ભોજન", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "બપોરે ૧૧:૩૦ કલાકે", "કેઝ્યુઅલ ટ્રેડિશનલ", "#16a34a"],
+      ["16", "🎁", "રુડુ મામેરુ", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "બપોરે ૧:૩૦ કલાકે", "પેસ્ટલ / સાડી", "#db2777"],
+      ["16", "🌼", "હલ્દી", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "બપોરે ૩:૩૦ કલાકે", "પીળો રંગ", "#eab308"],
+      ["16", "💃", "રાસ ગરબા", "શનિવાર • ૧૬ જાન્યુઆરી ૨૦૨૭", "રાત્રે ૦૯:૩૦ કલાકે", "ચણિયા ચોળી / કેડિયું", "#7c3aed"],
+      ["17", "🐎", "જાન પ્રસ્થાન", "રવિવાર • ૧૭ જાન્યુઆરી ૨૦૨૭", "સવારે ૦૭:૩૦ કલાકે", "રોયલ ટ્રેડિશનલ", "#6e1423"]
+    ];
+    function renderEvents(day, btn) {
+      if (btn) { document.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+      const list = day === "all" ? EVENTS : EVENTS.filter(e => e[0] === day);
+      document.getElementById("fn-track").innerHTML = list.map(([, ic, nm, dt, tm, dr, cl]) => `
+        <div class="fn-card">
+          <div class="fn-banner">${ic}</div>
+          <div class="fn-body">
+            <h3 class="gdisplay" style="font-size:1.65rem; color:var(--maroon);">${nm}</h3>
+            <p style="font-size:0.86rem; font-weight:700;">${dt}</p>
+            <p style="font-size:0.9rem; color:var(--maroon); font-weight:700;">${tm}</p>
+            <div class="dress-tag"><span class="dress-dot" style="background:${cl};"></span>પહેરવેશ: ${dr}</div><br />
+            <a href="https://maps.google.com/?q=Prarthana+Exotica+Vastral+Ahmedabad" target="_blank" class="btn-gold" style="background:var(--maroon); color:#fff; padding:0.5rem 1.1rem; font-size:0.78rem;">📍 નકશો જુઓ</a>
+          </div>
+        </div>`).join("");
+      setupCarousel("fn-track", "fn-dots", "fn-prev", "fn-next");
+    }
+    renderEvents("all");
+
+    // 3D ENVELOPE OPENING + MUSIC
+    const PLAYLIST = [
+      ...MY_MEDIA.songs.map((s) => ({ title: s.title, type: "mp3", src: s.src })),
+      { title: "♪ વાંસળી ધૂન", type: "synth" }
+    ];
+    let songIndex = 0, isPlaying = false, actx = null, synthTimer = null, d1 = null, d2 = null;
+    const audioEl = document.getElementById("bg-music"), musicBtn = document.getElementById("music-btn"), songTitleEl = document.getElementById("song-title");
+    const raag = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25], mel = [0, 1, 2, 4, 5, 4, 2, 1, 2, 3, 4, 5, 6, 5, 4, 2, 0];
+    let step = 0;
+
+    function startSynth() {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      stopSynth();
+      const mg = actx.createGain(); mg.gain.value = 0.35;
+      const flt = actx.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 1350;
+      const dly = actx.createDelay(); dly.delayTime.value = 0.32;
+      const fb = actx.createGain(); fb.gain.value = 0.28;
+      dly.connect(fb); fb.connect(dly); flt.connect(mg); flt.connect(dly); dly.connect(mg); mg.connect(actx.destination);
+      const dg = actx.createGain(); dg.gain.value = 0.04; dg.connect(mg);
+      d1 = actx.createOscillator(); d2 = actx.createOscillator();
+      d1.frequency.value = 130.81; d2.frequency.value = 196.00;
+      d1.connect(dg); d2.connect(dg); d1.start(); d2.start();
+      const note = () => {
+        if (!isPlaying) return;
+        const now = actx.currentTime, f = raag[mel[step++ % mel.length]];
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.frequency.setValueAtTime(f * 0.985, now); o.frequency.exponentialRampToValueAtTime(f, now + 0.12);
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.22); g.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+        o.connect(g); g.connect(flt); o.start(now); o.stop(now + 1.65);
+      };
+      note(); synthTimer = setInterval(note, 1150);
+    }
+    function stopSynth() {
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      try { if (d1) { d1.stop(); d1 = null; } if (d2) { d2.stop(); d2 = null; } } catch {}
+    }
+    function playTrack(idx) {
+      songIndex = idx % PLAYLIST.length;
+      const tr = PLAYLIST[songIndex];
+      songTitleEl.textContent = tr.title;
+      audioEl.pause(); stopSynth();
+      if (tr.type === "synth") { isPlaying = true; musicBtn.classList.add("playing"); startSynth(); }
+      else {
+        audioEl.src = tr.src;
+        audioEl.play().then(() => { isPlaying = true; musicBtn.classList.add("playing"); }).catch(() => playTrack(songIndex + 1));
+      }
+    }
+    audioEl.addEventListener("error", () => { if (isPlaying || PLAYLIST[songIndex].type === "mp3") playTrack(songIndex + 1); });
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) { isPlaying = false; audioEl.pause(); stopSynth(); musicBtn.classList.remove("playing"); }
+      else playTrack(songIndex);
+    });
+    document.getElementById("next-song-btn").addEventListener("click", () => playTrack(songIndex + 1));
+
+    const envStage = document.getElementById("env-stage");
+    envStage.addEventListener("click", () => {
+      if (envStage.classList.contains("open")) return;
+      envStage.classList.add("open");
+      playTrack(0);
+      setTimeout(() => {
+        spawnBurst();
+        document.getElementById("envelope-screen").classList.add("hidden");
+        document.body.classList.remove("locked");
+      }, 1250);
+    });
+
+    // FLOWER SHOWER BLESSINGS BUTTON
+    const blessings = [
+      "જય શ્રી સ્વામિનારાયણ! નવયુગલને અનંત આશીર્વાદ! ✨",
+      "પ્રભુતામાં પગલાં પાડતાં રિધમ અને તન્વીને ખૂબ ખૂબ શુભેચ્છાઓ! 🌸",
+      "તમારું દાંપત્ય જીવન સદા સુખમય અને મંગલમય રહે! 💐"
+    ];
+    let bCount = 108, bIdx = 0;
+    const toGuj = (n) => String(n).replace(/\d/g, d => "૦૧૨૩૪૫૬૭૮૯"[d]);
+    document.getElementById("bless-btn").addEventListener("click", () => {
+      bCount++;
+      document.getElementById("bless-count").textContent = toGuj(bCount);
+      document.getElementById("bless-toast").textContent = blessings[bIdx++ % blessings.length];
+      spawnBurst();
+    });
+
+    // SCROLL REVEAL & COUNTDOWN
+    const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("active"); obs.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+    const target = new Date("January 17, 2027 07:30:00").getTime();
+    function tick() {
+      const diff = target - Date.now(); if (diff <= 0) return;
+      document.getElementById("d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("h").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("m").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("s").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    tick(); setInterval(tick, 1000);
+
+    // SCRATCH CARD
+    const sc = document.getElementById("scratch-canvas"), sctx = sc.getContext("2d");
+    let scratching = false, revealed = false;
+    setTimeout(() => {
+      sc.width = sc.offsetWidth; sc.height = sc.offsetHeight;
+      const g = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+      g.addColorStop(0, "#d49b38"); g.addColorStop(0.5, "#f7dc88"); g.addColorStop(1, "#b87f24");
+      sctx.fillStyle = g; sctx.fillRect(0, 0, sc.width, sc.height);
+      sctx.fillStyle = "#581523"; sctx.font = "bold 17px 'Anek Gujarati', sans-serif"; sctx.textAlign = "center";
+      sctx.fillText("✦ અહીં સ્ક્રેચ કરો ✦", sc.width / 2, sc.height / 2 - 6);
+      sctx.font = "13px 'Anek Gujarati', sans-serif"; sctx.fillText("લગ્નની શુભ તારીખ જોવા માટે", sc.width / 2, sc.height / 2 + 18);
+    }, 200);
+    function scratchAt(x, y) {
+      if (revealed) return;
+      sctx.globalCompositeOperation = "destination-out"; sctx.beginPath(); sctx.arc(x, y, 22, 0, Math.PI * 2); sctx.fill();
+      const px = sctx.getImageData(0, 0, sc.width, sc.height).data; let c = 0;
+      for (let i = 3; i < px.length; i += 32) if (px[i] === 0) c++;
+      if (c / (px.length / 32) > 0.42) { revealed = true; sc.style.opacity = "0"; setTimeout(() => sc.style.display = "none", 600); spawnBurst(); }
+    }
+    const pos = (e) => { const r = sc.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
+    sc.addEventListener("mousedown", (e) => { scratching = true; const p = pos(e); scratchAt(p.x, p.y); });
+    sc.addEventListener("mousemove", (e) => { if (scratching) { const p = pos(e); scratchAt(p.x, p.y); } });
+    window.addEventListener("mouseup", () => scratching = false);
+    sc.addEventListener("touchstart", (e) => { scratching = true; const p = pos(e); scratchAt(p.x, p.y); }, { passive: true });
+    sc.addEventListener("touchmove", (e) => { if (scratching) { const p = pos(e); scratchAt(p.x, p.y); } }, { passive: true });
+    sc.addEventListener("touchend", () => scratching = false);
+
+    // CAROUSELS
+    function setupCarousel(tId, dId, pId, nId) {
+      const tr = document.getElementById(tId), items = Array.from(tr.children), dw = document.getElementById(dId);
+      dw.innerHTML = "";
+      items.forEach((_, i) => {
+        const d = document.createElement("span"); d.className = "c-dot" + (i === 0 ? " active" : "");
+        d.addEventListener("click", () => items[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+        dw.appendChild(d);
+      });
+      const dots = Array.from(dw.children);
+      tr.onscroll = () => {
+        const mid = tr.scrollLeft + tr.clientWidth / 2; let idx = 0, best = Infinity;
+        items.forEach((el, i) => { const dist = Math.abs(mid - (el.offsetLeft + el.offsetWidth / 2)); if (dist < best) { best = dist; idx = i; } });
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      };
+      document.getElementById(pId).onclick = () => tr.scrollBy({ left: -290, behavior: "smooth" });
+      document.getElementById(nId).onclick = () => tr.scrollBy({ left: 290, behavior: "smooth" });
+    }
+    setupCarousel("mem-track", "mem-dots", "mem-prev", "mem-next");
+
+    // PETALS & BURST
+    const pc = document.getElementById("petals-canvas"), pctx = pc.getContext("2d");
+    let pw = (pc.width = window.innerWidth), ph = (pc.height = window.innerHeight);
+    window.addEventListener("resize", () => { pw = pc.width = window.innerWidth; ph = pc.height = window.innerHeight; });
+    const cols = ["rgba(225,29,72,0.55)", "rgba(244,63,94,0.5)", "rgba(245,158,11,0.5)", "rgba(251,191,36,0.55)"];
+    const pts = Array.from({ length: 20 }, () => ({ x: Math.random()*pw, y: Math.random()*ph, r: Math.random()*5+3.5, vx: Math.random()*0.6-0.3, vy: Math.random()*0.9+0.5, a: Math.random()*6, s: Math.random()*0.03-0.015, c: cols[Math.floor(Math.random()*cols.length)] }));
+    const brs = [];
+    function spawnBurst() {
+      for (let i = 0; i < 65; i++) {
+        const a = Math.random()*Math.PI*2, sp = Math.random()*7+2;
+        brs.push({ x: pw/2, y: ph/2, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp-2, r: Math.random()*6+3, l: 1, c: cols[Math.floor(Math.random()*cols.length)] });
+      }
+    }
+    (function anim() {
+      pctx.clearRect(0, 0, pw, ph);
+      for (const p of pts) {
+        p.x += p.vx + Math.sin(p.a)*0.4; p.y += p.vy; p.a += p.s;
+        if (p.y > ph+10) { p.y = -10; p.x = Math.random()*pw; }
+        pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.a); pctx.fillStyle = p.c;
+        pctx.beginPath(); pctx.ellipse(0, 0, p.r, p.r*0.6, 0, 0, Math.PI*2); pctx.fill(); pctx.restore();
+      }
+      for (let i = brs.length-1; i >= 0; i--) {
+        const b = brs[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.14; b.l -= 0.016;
+        if (b.l <= 0) { brs.splice(i, 1); continue; }
+        pctx.globalAlpha = b.l; pctx.fillStyle = b.c; pctx.beginPath(); pctx.arc(b.x, b.y, b.r, 0, Math.PI*2); pctx.fill(); pctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(anim);
+    })();
+  </script>
+</body>
+</html>
